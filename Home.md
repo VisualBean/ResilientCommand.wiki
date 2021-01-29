@@ -4,9 +4,10 @@ Resiliency command is a Resiliency library for wrapping dependency calls. Heavil
 The idea is simple; protect against up/down- stream problems, by encapsulating calls to these dependencies in reliability patterns.
 This project seeks to do just that. 
 
-## Features 
+## Features  
+
  |Feature | Description| Enabled By Default |
- |-------|-----------|----------------|------------------|
+ |-------|-----------|----------------|
  | Timeout | If a command runs longer than x, we cancel it. | true |
  | CircuitBreaker | Rolling window of errors, if circuit is broken we resort to fallback. | true |
  | Fallback | A default value to return if the command fails. | false |
