@@ -9,6 +9,6 @@ config =>
 {
     config.ExecutionTimeoutSettings = new ExecutionTimeoutSettings(
     isEnabled: true,
-    executionTimeoutInMiliseconds: 10000);
+    executionTimeoutInMiliseconds: 1000);
 });
 ```
