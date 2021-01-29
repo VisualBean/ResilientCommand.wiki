@@ -1,1 +1,30 @@
 Welcome to the ResilientCommand wiki!
+Resiliency command is a Resiliency library for wrapping dependency calls. Heavily inspired by Hystrix.
+
+The idea is simple; protect against up/down- stream problems, by encapsulating calls to these dependencies in reliability patterns.
+This project seeks to do just that. 
+
+## Features 
+ |Feature | Description| Enabled By Default |
+ |-------|-----------|----------------|------------------|
+ | Timeout | If a command runs longer than x, we cancel it. | true |
+ | CircuitBreaker | Rolling window of errors, if circuit is broken we resort to fallback. | true |
+ | Fallback | A default value to return if the command fails. | false |
+ | Semaphore | A way of minimising max parallelism per command. | true |
+ | Response Caching | Cache the result based on `CacheKey`. | false |
+ | Collapsing | Collapse calls to the same command, within a window, so only one gets called. | false |
+ | Grouping | Commands are grouped based on `CommandKey`. | true |
+ | Notifications | A somewhat simple event system. | N/A | N/A |
+
+Take a look through the wiki to familiarize yourself with the concepts.
+
+## The flow
+The flow is fairly simple. (Example with ALL features turned on)
+We start with a semaphore, to only allow a certain number of threads at a time through the command.  
+We then take a collapser, and encapsulate the implementation in this.
+This is further encapsulated by first a timeout and then a circuitbreaker.
+
+If all goes well, the command will execute and return a results from the dependency, subsequent calls will use the cached result.
+
+If something goes wrong (an unhandled exception is thrown) we return the fallback value
+If the fallback has been disabled (in configuration), we simply throw the exception to be handled by you.
