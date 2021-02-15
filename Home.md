@@ -10,7 +10,7 @@ This project seeks to do just that.
  |-------|-----------|----------------|
  | Timeout | If a command runs longer than x, we cancel it. | true |
  | CircuitBreaker | Rolling window of errors, if circuit is broken we resort to fallback. | true |
- | Fallback | A default value to return if the command fails. | false |
+ | Fallback | A default value to return if the command fails. | true, but requires an override |
  | Semaphore | A way of minimising max parallelism per command. | true |
  | Response Caching | Cache the result based on `CacheKey`. | false |
  | Collapsing | Collapse calls to the same command, within a window, so only one gets called. | false |
