@@ -19,6 +19,7 @@ This project seeks to do just that.
 
 Take a look through the wiki to familiarize yourself with the concepts.
 
+_note:_ In order for runtime disabling/enabling of certain features, the feature must be enabled on object creation.
 ## The flow
 The flow is fairly simple. (Example with ALL features turned on)
 We start with a semaphore, to only allow a certain number of threads at a time through the command.  
