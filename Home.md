@@ -12,7 +12,7 @@ This project seeks to do just that.
  | CircuitBreaker | Rolling window of errors, if circuit is broken we resort to fallback. | true |
  | Fallback | A default value to return if the command fails. | true, but requires an override |
  | Semaphore | A way of minimising max parallelism per command. | true |
- | Response Caching | Cache the result based on `CacheKey`. | false |
+ | Response Caching | Cache the result based on `CacheKey`. | true, but requires an override |
  | Collapsing | Collapse calls to the same command, within a window, so only one gets called. | false |
  | Grouping | Commands are grouped based on `CommandKey`. | true |
  | Notifications | A somewhat simple event system. | N/A | N/A |
