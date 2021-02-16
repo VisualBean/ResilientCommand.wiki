@@ -29,4 +29,4 @@ This is further encapsulated by first a timeout and then a circuitbreaker.
 If all goes well, the command will execute and return a results from the dependency, subsequent calls will use the cached result.
 
 If something goes wrong (an unhandled exception is thrown) we return the fallback value
-If the fallback has been disabled (in configuration), we simply throw the exception to be handled by you.
+If the fallback has been disabled (in configuration) or is simply not implemented, we simply throw the exception to be handled by you.
