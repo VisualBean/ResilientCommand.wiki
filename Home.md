@@ -17,6 +17,8 @@ This project seeks to do just that.
  | Grouping | Commands are grouped based on `CommandKey`. | true |
  | Notifications | A somewhat simple event system. | N/A | N/A |
 
+All features can be Disabled and later re-enabled at runtime.
+
 Take a look through the wiki to familiarize yourself with the concepts.
 
 _note:_ In order for runtime disabling/enabling of certain features, the feature must be enabled on object creation.
