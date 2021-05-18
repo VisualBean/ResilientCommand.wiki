@@ -4,6 +4,8 @@ Resiliency command is a Resiliency library for wrapping dependency calls. Heavil
 The idea is simple; protect against up/down- stream problems, by encapsulating calls to these dependencies in reliability patterns.
 This project seeks to do just that. 
 
+![Flow chart](https://imgur.com/1kem0nD)
+
 ## Features  
 
  |Feature | Description| Enabled By Default |
