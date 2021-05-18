@@ -5,7 +5,7 @@ The idea is simple; protect against up/down- stream problems, by encapsulating c
 This project seeks to do just that. 
 
 ![Flow chart](https://i.imgur.com/1kem0nD.png)
-
+[Flow chart](https://i.imgur.com/1kem0nD.png)
 ## Features  
 
  |Feature | Description| Enabled By Default |
