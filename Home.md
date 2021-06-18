@@ -1,8 +1,10 @@
 Welcome to the ResilientCommand wiki!
-Resiliency command is a Resiliency library for wrapping dependency calls. Heavily inspired by Hystrix.
+ResilientCommand is a Resiliency library for wrapping dependency calls. Heavily inspired by Hystrix.
 
 The idea is simple; protect against up/down- stream problems, by encapsulating calls to these dependencies in reliability patterns.
 This project seeks to do just that. 
+
+Find the [Gettin-Started](https://github.com/VisualBean/ResilientCommand/wiki/Getting-Started) guide right [here](https://github.com/VisualBean/ResilientCommand/wiki/Getting-Started)
 
 ![Flow chart](https://i.imgur.com/1kem0nD.png)
 [Flow chart](https://i.imgur.com/1kem0nD.png)
