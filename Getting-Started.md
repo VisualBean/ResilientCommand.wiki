@@ -1,7 +1,7 @@
 Getting started is SUPER easy
 
 ## Step 1:
-Download the NuGet package here (link to come.)
+Download the NuGet package [here](https://www.nuget.org/packages/ResilientCommand/)
 
 ## Step 2:
 Either add your commands as singletons/scoped yourself or use the helper
