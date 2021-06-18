@@ -12,7 +12,7 @@ services.AddResilientCommands(typeof(Startup));
 The above will look through the assembly for all Resilient Commands.
 
 ## Step 3:
-Create a command for your specific scenario (in this particular example we are using the [HttpClientFactory dependency injection](typed httpclient)
+Create a command for your specific scenario (in this particular example we are using the [HttpClientFactory dependency injection](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-5.0#consumption-patterns)
 
 ``` csharp
 class GetUsersCommand : ResilientCommand<IEnumerable<User>>
