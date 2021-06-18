@@ -36,7 +36,7 @@ class GetUsersCommand : ResilientCommand<IEnumerable<User>>
 
 ## Step 4:
 Inject and use your command.
-``` sharp
+``` csharp
 public class MyService()
 {
     private UsersCommand usersCommand;
