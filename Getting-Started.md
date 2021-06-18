@@ -1,9 +1,9 @@
 Getting started is SUPER easy
 
-## Step 1; 
+## Step 1:
 Download the NuGet package here (link to come.)
 
-## Step 2;
+## Step 2:
 Either add your commands as singletons/scoped yourself or use the helper
 ``` csharp
 services.AddResilientCommands(typeof(Startup));
@@ -11,5 +11,47 @@ services.AddResilientCommands(typeof(Startup));
 
 The above will look through the assembly for all Resilient Commands.
 
-## Step 3;
-Inject or new them up yourself.
+## Step 3:
+Create a command for your specific scenario
+
+``` csharp
+class GetUsersCommand : ResilientCommand<IEnumerable<User>>
+{
+    private readonly HttpClient client;
+
+    public GetUsersCommand(HttpClient client)
+    {
+        this.client = client;
+    }
+    protected override async Task<IEnumerable<User>> RunAsync(CancellationToken cancellationToken)
+    {
+        var response = await client.GetAsync("api/users");
+        response.EnsureSuccessStatusCode();
+
+        var content = await response.Content.ReadAsStringAsync();
+        return JsonConvert.DeserializeObject<IEnumerable<User>>(content);
+    }
+}
+```
+
+## Step 4:
+Inject and use your command.
+``` sharp
+public class MyService()
+{
+    private UsersCommand usersCommand;
+
+    public MyService(UsersCommand usersCommand)
+    {
+        this.usersCommand = usersCommand;
+    }
+
+    public async Task<IEnumerable<Users>>GetUsers(CancellationToken cancellationToken)
+    {
+        return await this.usersCommand.ExecuteAsync(cancellationToken);
+    }
+}
+```
+
+## Step 5:
+Profit.
