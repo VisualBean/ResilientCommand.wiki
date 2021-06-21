@@ -10,5 +10,6 @@ CommandConfiguration.CreateConfiguration(
 config =>
 {
     config.MaxParallelism = 10;
+    config.IsEnabled = true;
 });
 ```
