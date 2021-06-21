@@ -14,9 +14,9 @@ Find the [Gettin-Started](https://github.com/VisualBean/ResilientCommand/wiki/Ge
  |-------|-----------|----------------|
  | Timeout | If a command runs longer than x, we cancel it. | true |
  | CircuitBreaker | Rolling window of errors, if circuit is broken we resort to fallback. | true |
- | Fallback | A default value to return if the command fails. | true, but requires an override |
+ | Fallback | A default value to return if the command fails. | requires an override |
  | Semaphore | A way of minimising max parallelism per command. | true |
- | Response Caching | Cache the result based on `CacheKey`. | true, but requires an override |
+ | Response Caching | Cache the result based on `CacheKey`. | requires an override |
  | Collapsing | Collapse calls to the same command, within a window, so only one gets called. | false |
  | Grouping | Commands are grouped based on `CommandKey`. | true |
  | Notifications | A somewhat simple event system. | N/A | N/A |
