@@ -4,7 +4,7 @@ ResilientCommand is a Resiliency library for wrapping dependency calls. Heavily 
 The idea is simple; protect against up/down- stream problems, by encapsulating calls to these dependencies in reliability patterns.
 This project seeks to do just that. 
 
-Find the [Gettin-Started](https://github.com/VisualBean/ResilientCommand/wiki/Getting-Started) guide right [here](https://github.com/VisualBean/ResilientCommand/wiki/Getting-Started)
+Find the [Getting-Started](https://github.com/VisualBean/ResilientCommand/wiki/Getting-Started) guide right [here](https://github.com/VisualBean/ResilientCommand/wiki/Getting-Started)
 
 ![Flow chart](https://i.imgur.com/1kem0nD.png)
 [Flow chart](https://i.imgur.com/1kem0nD.png)
@@ -36,3 +36,9 @@ If all goes well, the command will execute and return a results from the depende
 
 If something goes wrong (an unhandled exception is thrown) we return the fallback value
 If the fallback has been disabled (in configuration) or is simply not implemented, we simply throw the exception to be handled by you.
+
+## Retries
+Semantics between different dependencies vary greatly, and only some of these benefit from retry logic.
+Implementing it as an executionpolicy could happen in the future, but until then;
+Resilient command considers what happens inside of `RunAsync` to be a blackbox. ResilientCommands either succeed or fail.
+If you want to do retries, you should code this yourself inside of `RunAsync`
